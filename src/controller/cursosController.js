@@ -1,8 +1,10 @@
-import { CursosService } from "../services/cursosService.js";
-
 export class CursosController {
-    constructor(){
-        this.service = new CursosService;
+    constructor(service) {
+        this.service = service;
+        this.atualizarCurso = this.atualizarCurso.bind(this);
+        this.listarCursos = this.listarCursos.bind(this);
+        this.criarCurso = this.criarCurso.bind(this);
+        this.buscaPorID = this.buscarPorId.bind(this);
     }
 
 
