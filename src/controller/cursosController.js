@@ -1,41 +1,40 @@
-import { cursos } from "../dados/cursos.js";
+import { CursosService } from "../services/cursosService.js";
 
-export function listarCursos(req, res){
-    res.json(cursos); 
-}
-
-export function buscaPorID(req, res) {
-    const id = Number(req.params.id);
-    const curso = cursos.find(c => c.id === id);
-    if (!curso) {
-        res.status(404).json({ error: "Curso não encontrado" });
-    }
-    res.json(curso);
-}
-
-export function criarCurso(req, res) {
-    const { nome, cargaHoraria, nivel, preco, ativo } = req.body;
-    const novo = {
-        id: cursos.length ? cursos[cursos.length - 1].id + 1 : 1,
-        nome, cargaHoraria, nivel, preco, ativo
-    };
-    cursos.push(novo);
-    res.status(201).json(novo);
-}
-
-export function atualizarCurso(req, res) {
-    const id = Number(req.params.id);
-    
-    const curso = cursos.find(c => c.id === id);
-    if(!curso) {
-        return res.status(400).json({ error: "Curso não encontrado" })
+export class CursosController {
+    constructor(){
+        this.service = new CursosService;
     }
 
-    curso.nome = nome;
-    curso.cargaHoraria = cargaHoraria;
-    curso.nivel = nivel;
-    curso.preco = preco;
-    curso.ativo = ativo;
 
-    res.status(200).json(novo);
+    async listarCursos(req, res){
+        res.json(await this.service.listarTodos()); 
+    }
+
+    async buscaPorID(req, res) {
+        const id = Number(req.params.id);
+        res.json(await this.service.buscarPorId(id));
+    }
+
+    async criarCurso(req, res) {
+        const dados = req.body;
+        const novo = await this.service.criar(novo)
+        res.status(201).json(novo);
+    }
+
+    atualizarCurso(req, res) {
+        const id = Number(req.params.id);
+        
+        const curso = cursos.find(c => c.id === id);
+        if(!curso) {
+            return res.status(400).json({ error: "Curso não encontrado" })
+        }
+
+        curso.nome = nome;
+        curso.cargaHoraria = cargaHoraria;
+        curso.nivel = nivel;
+        curso.preco = preco;
+        curso.ativo = ativo;
+
+        res.status(200).json(novo);
+    }
 }
