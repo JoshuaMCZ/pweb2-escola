@@ -15,11 +15,11 @@ export function validarCurso (req, res, next) {
     if(preco <= 0){
         erros.push("O preço deve ser um número positivo.");
     }
-    if(!typeof ativo == Boolean){
+    if(!typeof ativo == "boolean"){
         erros.push("O curso deve apresentar ativo 'true' ou 'false' apenas.");
     }
 
-    if(!erros.length == 0) {
+    if(erros.length > 0) {
         return res.status(400).json({ erros });
     }
 

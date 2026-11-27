@@ -8,7 +8,7 @@ export class CursosService {
     }
 
     async buscarPorId(id){
-        const curso = this.repository.buscarPorId(id);
+        const curso = await this.repository.buscarPorId(id);
         if (!curso){
             throw new Error("Curso não encontrado!");
         }

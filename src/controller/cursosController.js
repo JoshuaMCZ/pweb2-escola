@@ -1,10 +1,10 @@
 export class CursosController {
     constructor(service) {
         this.service = service;
-        this.atualizarCurso = this.atualizarCurso.bind(this);
         this.listarCursos = this.listarCursos.bind(this);
+        this.buscaPorID = this.buscaPorID.bind(this);
         this.criarCurso = this.criarCurso.bind(this);
-        this.buscaPorID = this.buscarPorId.bind(this);
+        this.atualizarCurso = this.atualizarCurso.bind(this);
     }
 
 
@@ -19,7 +19,7 @@ export class CursosController {
 
     async criarCurso(req, res) {
         const dados = req.body;
-        const novo = await this.service.criar(novo)
+        const novo = await this.service.criar(dados)
         res.status(201).json(novo);
     }
 

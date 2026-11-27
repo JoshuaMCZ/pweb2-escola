@@ -1,9 +1,9 @@
-import { cursos as sementeCursos } from "../dados/cursos";
+import { cursos as sementeCursos } from "../dados/cursos.js";
 
 export class CursosRepository {
     constructor() {
         this.cursos = [...sementeCursos];
-        this.proximoId = this.cursos.reduce((m, c) => Math.max(c, c.id), 0) + 1;
+        this.proximoId = this.cursos.reduce((m, c) => Math.max(m, c.id), 0) + 1;
     }
 
     async listarTodos(){
@@ -11,16 +11,16 @@ export class CursosRepository {
     }
 
     async buscarPorId(id){
-        return this.cursos.find((c)=> c.id === id) ?? null;
+        return await this.cursos.find((c)=> c.id === id) ?? null;
     }
 
     async buscarPorNome(nome){
         const alvo = nome.trim().toLowerCase();
-        return this.cursos.find((c) => c.nome.trim().toLocaleLowerCase === alvo) ?? null;
+        return this.cursos.find((c) => c.nome.trim().toLocaleLowerCase() === alvo) ?? null;
     }
 
     async criar(dados){
-        const novo = {id: this.buscarPorId++, ...dados};
+        const novo = {id: this.proximoId++, ...dados};
         this.cursos.push(novo);
         return novo;
     }
