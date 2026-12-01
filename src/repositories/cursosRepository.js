@@ -1,27 +1,27 @@
-import { cursos as sementeCursos } from "../dados/cursos.js";
+import { prisma } from "../config/database.js";
 
 export class CursosRepository {
-    constructor() {
-        this.cursos = [...sementeCursos];
-        this.proximoId = this.cursos.reduce((m, c) => Math.max(m, c.id), 0) + 1;
-    }
-
+    
     async listarTodos(){
-        return this.cursos;
+        return prisma.curso.findMany({ orderBy: { id: "asc" } });
     }
 
     async buscarPorId(id){
-        return await this.cursos.find((c)=> c.id === id) ?? null;
+        return await prisma.curso.findUnique( {where: { id }} );
     }
 
     async buscarPorNome(nome){
         const alvo = nome.trim().toLowerCase();
-        return this.cursos.find((c) => c.nome.trim().toLocaleLowerCase() === alvo) ?? null;
+        const todos = await prisma.curso.findMany();
+        return todos.find((c) => c.trim().toLowerCase() === alvo) ?? null
     }
 
-    async criar(dados){
-        const novo = {id: this.proximoId++, ...dados};
-        this.cursos.push(novo);
-        return novo;
+    async atualizar(id, dados){
+        return prisma.curso.update({ where: { id }, data: dados })
     }
+
+    async criar(dados) {
+        return prisma.curso.create({ data: dados });
+    }
+
 }
